@@ -26,7 +26,8 @@
    插件，实验性地用本地语言模型根据上文为简体中文候选词重排序。
 2. 计算机视觉科研实践：
    [Habit130/cv-research-practice](https://github.com/Habit130/cv-research-practice)
-   以 ResNet-18 和 CIFAR-10 为例，展示论文选读、复现、实验记录与对比、报告写作。
+   以 ResNet-18 在 CIFAR-10 上的基线、移除跳跃连接和固定学习率三组实验为例，
+   展示论文选读、复现、实验记录与对比、报告写作。
 
 项目介绍以相应公开 README 为依据；文档描述不等于独立运行或性能验证。
 展示关联项目不意味着原创上游软件、论文或模型。
@@ -40,7 +41,8 @@
   以及 habit 确认公开、交给 AI agent 使用的账号
   [Habit098](https://github.com/Habit098)；
   主页用一句话说明该账号的用途，不推断或公开职业、履历、联系方式或个人生活信息。
-- Profile assets: `assets/profile/` 下的页头由手绘小人与原创一笔 `habit` 字标组成，
-  为自包含 SVG，使用 light/dark treatment 和 fallback；字标的一次性书写动画
+- Profile assets: `assets/profile/` 下的海湾插画保留原创一笔 `habit` 签名。
+  红围巾小狗、帆船与灯塔在日出和月夜两种场景中呼应，浅色图兼作回退。两份文件
+  均为自包含 SVG。签名的一次性书写动画
   仅用内嵌 CSS 实现，不使用脚本、SMIL、外部字体或图片服务，
   并在 reduced motion 或不支持动画时直接显示完成态。

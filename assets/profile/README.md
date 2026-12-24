@@ -1,28 +1,28 @@
-# Profile artwork
+# The lookout
 
-`habit-header-light.svg` and `habit-header-dark.svg` share the same geometry
-and differ only in color. Both have a transparent background; the light
-version is the fallback when theme-aware picture sources are unsupported.
+A dog in a red scarf watches a sailboat from a wildflower-covered headland.
+The light illustration shows sunrise. The dark one adds moonlight, a shooting
+star and the beam from the lighthouse. Both versions use a 1600 × 510 viewBox
+and scale to the width of the profile. The sunrise scene doubles as the fallback.
 
-- The companion figure is habit's own drawing, with its traced outline smoothed.
-- The `habit` lettering is original: one continuous round-capped stroke drawn
-  from custom vector paths, not a font or outlined glyphs. The ring over the
-  `i` is the only separate mark. Apple's handwritten “hello” inspired the
-  flowing single-stroke direction only; no Apple artwork, font, or
-  third-party asset was copied.
-- The lettering writes itself on once using embedded CSS. Each file is
-  self-contained: no script, SMIL, fonts, or external resources. With reduced
-  motion, or where CSS animation is unsupported, the finished lettering is
-  shown immediately.
+The coast and its characters are original vector artwork for this profile.
+The lowercase `habit` signature retains the original continuous pen path and
+the separate ring over the `i`. The earlier companion drawing by habit remains
+in the repository history. No third-party images, fonts or scripts are used.
+
+Only the signature animates. The stroke and dot finish once, in about
+2.2 seconds. Animation is opt-in through the CSS motion preference.
+With reduced motion or without CSS animation support, the final artwork
+is the default.
 
 ## Checking the header
 
 1. Open [English](../../README.md) and [简体中文](../../README.zh-CN.md)
    at desktop width and 375 px. Switch between light and dark mode.
-   The figure and the entire word should fit without horizontal scrolling.
-2. With motion enabled, reload and watch the stroke finish and the dot appear.
-   Leave the page open to check that the animation does not repeat.
+   Check the entire shoreline, dog, signature and lighthouse for clipping.
+2. Reload with motion enabled. The signature should finish with the dot
+   and stay visible. The scenery should remain still.
 3. Enable reduced motion before reloading. The full word and dot should be
    visible immediately in both themes.
 4. Remove the two `<source>` elements in a local preview. The remaining
-   `<img>` should display the light version and have a translated alternative.
+   `<img>` should display the sunrise scene and have a translated alternative.
