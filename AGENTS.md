@@ -4,8 +4,9 @@
 
 This repository owns the bilingual GitHub profile and its artwork. Read
 [CONTEXT.md](CONTEXT.md) for approved public information and attribution.
-Keep internal procedures, credentials and private information out of the
-profile. Changes to other repositories, accounts or settings need separate
+Keep private information and internal procedures off the profile. Never put
+credentials in repository files, issues, PRs, review feedback or handovers.
+Changes to other repositories, accounts or settings need separate
 authorization.
 
 ## Local verification

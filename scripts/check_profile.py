@@ -25,20 +25,28 @@ def check_link(target):
         check(ROOT in path.parents and path.is_file(), f"Missing or unsafe link: {target}")
 
 
-class Header(HTMLParser):
+class ProfileHTML(HTMLParser):
     def __init__(self):
         super().__init__()
         self.tags = []
 
     def handle_starttag(self, tag, attrs):
-        self.tags.append((tag, dict(attrs)))
+        attrs = dict(attrs)
+        self.tags.append((tag, attrs))
+        if tag == "img":
+            check(attrs.get("src") and (attrs.get("alt") or "").strip(),
+                  "Each image needs a source and alternative text")
+        for key in ("href", "src", "srcset"):
+            if key in attrs:
+                check(attrs[key], f"Empty {key}")
+                check_link(attrs[key])
 
 
 def profile(name, translation):
     text = Path(name).read_text(encoding="utf-8")
     markup, end, body = text.partition("</picture>")
     check(end and markup.startswith("<picture>"), f"{name}: missing header")
-    picture = Header()
+    picture = ProfileHTML()
     picture.feed(markup + end)
     check([tag for tag, _ in picture.tags] == ["picture", "source", "source", "img"],
           f"{name}: expected two sources followed by an image")
@@ -49,23 +57,36 @@ def profile(name, translation):
               f"{name}: incorrect {theme} source")
     check(image.get("src") == HEADER.format("light") and image.get("alt", "").strip(),
           f"{name}: check fallback and alt text")
-    for theme in ("dark", "light"):
-        check_link(HEADER.format(theme))
+    picture.feed(body)
+    picture.close()
     links = re.findall(r"!?\[[^\]]*\]\(([^)\s]+)", body)
     check(links[:2] == [translation, ACCOUNT], f"{name}: check language and agent links")
-    for target in links + re.findall(r'(?:src|srcset)="([^"]+)"', text):
+    for target in links:
         check_link(target)
+
+    # The numbered public project list is the source of truth for both languages.
+    context = Path("CONTEXT.md").read_text(encoding="utf-8")
+    section = context.split("## Related repositories", 1)[1].split("\n## ", 1)[0]
+    expected = re.findall(r"\]\((https://github\.com/Habit130/[^)]+)\)", section)
+    count = len(re.findall(r"^\d+\. ", section, re.M))
     projects = links[2:]
-    check(projects and body.count("\n- ") >= 2, f"{name}: missing project entries")
+    upstream = "https://github.com/rime/squirrel"
+    check(count and body.count("\n- ") == count, f"{name}: check the project count")
+    check(expected and [url for url in projects if url != upstream] == expected,
+          f"{name}: project links differ from CONTEXT.md")
+    check(projects.count(upstream) == 1, f"{name}: check Squirrel attribution")
     return projects
 
 
 def artwork(path):
     source = path.read_text(encoding="utf-8")
+    check(not re.search(r"<!DOCTYPE|<\?xml-stylesheet", source, re.I), path)
     svg = ET.fromstring(source)
     check(svg.tag == "{http://www.w3.org/2000/svg}svg" and svg.get("viewBox"), path)
-    check(not re.search(r"@import|@font-face|<!DOCTYPE|<\?xml-stylesheet", source, re.I), path)
-    for value in re.findall(r"url\(([^)]+)\)", source, re.I):
+    # Inspect decoded XML so character references cannot hide CSS resources.
+    decoded = ET.tostring(svg, encoding="unicode")
+    check(not re.search(r"@import|@font-face|\\|xml:base", decoded, re.I), path)
+    for value in re.findall(r"url\(([^)]+)\)", decoded, re.I):
         check(value.strip(" '\"").startswith("#"), f"{path}: external resource")
     for element in svg.iter():
         tag = element.tag.split("}")[-1]
