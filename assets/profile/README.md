@@ -1,19 +1,18 @@
 # Profile artwork
 
-`habit-header-light.svg` and `habit-header-dark.svg` share the same geometry
-and differ only in color. Both have a transparent background; the light
-version is the fallback when theme-aware picture sources are unsupported.
+The little figure is habit’s original drawing. Its traced outline, size and
+position are the same in both headers. The artwork sits on a transparent
+canvas. Dark ink on light is the fallback when theme selection is unavailable.
 
-- The companion figure is habit's own drawing, with its traced outline smoothed.
-- The `habit` lettering is original: one continuous round-capped stroke drawn
-  from custom vector paths, not a font or outlined glyphs. The ring over the
-  `i` is the only separate mark. Apple's handwritten “hello” inspired the
-  flowing single-stroke direction only; no Apple artwork, font, or
-  third-party asset was copied.
-- The lettering writes itself on once using embedded CSS. Each file is
-  self-contained: no script, SMIL, fonts, or external resources. With reduced
-  motion, or where CSS animation is unsupported, the finished lettering is
-  shown immediately.
+The lowercase `habit` signature is an original continuous pen path with
+rounded ends. The handwritten “hello” from Apple inspired the flowing motion.
+The SVGs include no Apple artwork, fonts or other external assets.
+
+The figure stays still. The signature slows at the turns, sweeps across the
+`t` and ends with a separate dot over the `i`. The sequence runs once in
+about 2.7 seconds. Only browsers that support CSS animation and report
+`prefers-reduced-motion: no-preference` animate the path. Otherwise the
+complete signature is visible from the start.
 
 ## Checking the header
 
