@@ -18,21 +18,18 @@ GitHub issue 是唯一验收合同正文。
 
 ## Related repositories
 
-主页精选三个项目组，顺序固定；关联仓库只作为公开内容来源，
-其产品代码与内容不属于本仓库的修改范围。公开 description 元数据的
-例外须经 habit 明确批准，并由 issue 指定仓库、字段与精确目标值；
-不构成其他仓库设置或账号管理的授权：
+主页按以下顺序介绍两个公开项目。关联仓库只作为内容来源。
+修改其他仓库的 description 须经 habit 明确批准，并由 issue 指定仓库、
+字段与精确目标值。其他仓库的代码、设置及账号管理均在本仓库范围之外。
 
-1. agent-repo-governance：
-   [Habit130/agent-repo-governance](https://github.com/Habit130/agent-repo-governance)，
-   面向 coding agent 参与开发的仓库的个人治理体系：角色 session、review 关卡与合并规则。
-2. LLM-assisted input：
-   [Habit130/squirrel](https://github.com/Habit130/squirrel) 与
-   [Habit130/librime-llm-rerank](https://github.com/Habit130/librime-llm-rerank)，
-   基于上游 Rime/Squirrel 的实验性上下文候选重排序探索。
-3. CV research practice：
-   [Habit130/cv-research-practice](https://github.com/Habit130/cv-research-practice)，
-   建设中的科研实践流程，覆盖论文选读、复现、实验记录与对比、报告。
+1. macOS 中文输入：
+   [Habit130/squirrel](https://github.com/Habit130/squirrel) 是
+   [Rime/Squirrel](https://github.com/rime/squirrel) 的分支，配合
+   [Habit130/librime-llm-rerank](https://github.com/Habit130/librime-llm-rerank)
+   插件，实验性地用本地语言模型根据上文为简体中文候选词重排序。
+2. 计算机视觉科研实践：
+   [Habit130/cv-research-practice](https://github.com/Habit130/cv-research-practice)
+   以 ResNet-18 和 CIFAR-10 为例，展示论文选读、复现、实验记录与对比、报告写作。
 
 项目介绍以相应公开 README 为依据；文档描述不等于独立运行或性能验证。
 展示关联项目不意味着原创上游软件、论文或模型。

@@ -6,12 +6,11 @@
 
 [English](README.md)
 
-这里是 Habit。对哪个想法好奇，就动手做个小实验看看能走多远，通常拉上 AI 一起。
+这里是 Habit。遇到一直想弄明白的问题，通常会和 AI 一起做个小实验。
 
-[Habit098](https://github.com/Habit098) 是交给 AI agent 使用的账号。
+[Habit098](https://github.com/Habit098) 是交给 AI 智能体使用的账号。
 
 ### 精选项目
 
-- **[agent-repo-governance](https://github.com/Habit130/agent-repo-governance)** — 给「让 agent 写代码的仓库」定规矩的个人治理体系：角色分工、review 关卡与合并规则，覆盖 Claude Code、OpenCode 和 Codex。
-- **LLM 辅助输入** — 在 [Rime/Squirrel](https://github.com/rime/squirrel) 上实验「结合上下文给候选词重新排序」：[squirrel](https://github.com/Habit130/squirrel) 与 [librime-llm-rerank](https://github.com/Habit130/librime-llm-rerank)。
-- **[CV research practice](https://github.com/Habit130/cv-research-practice)** — 还在搭建中的科研练习流程：读论文、复现、记录并对比实验、写报告。
+- **[macOS 中文输入](https://github.com/Habit130/squirrel)** — 本地语言模型能根据刚输入的上文，给简体中文候选词重新排序吗？这个实验在 [Rime/Squirrel](https://github.com/rime/squirrel) 的分支上接入了 [librime-llm-rerank](https://github.com/Habit130/librime-llm-rerank) 插件。
+- **[计算机视觉科研实践](https://github.com/Habit130/cv-research-practice)** — 跟着 ResNet-18 在 CIFAR-10 上的训练示例，读论文、复现实验、对比结果，最后写成报告。
