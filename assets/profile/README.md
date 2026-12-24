@@ -1,25 +1,24 @@
 # Profile artwork
 
-The little figure is habit’s original drawing. Its traced outline, size and
-position are the same in both headers. The artwork sits on a transparent
-canvas. Dark ink on light is the fallback when theme selection is unavailable.
+The little figure is a new line drawing based on habit’s original sketch.
+It keeps the tilted head, curls and oversized nose. Both headers use the
+same paths on a transparent canvas. Dark ink is the fallback when theme
+selection is unavailable.
 
 The lowercase `habit` signature is an original continuous pen path with
 rounded ends. The handwritten “hello” from Apple inspired the flowing motion.
 The SVGs include no Apple artwork, fonts or other external assets.
 
 The pen and figure start together at 0.12 seconds. The figure crouches,
-jumps with both feet off the ground, kicks left then right in midair and
-lands softly. It settles into the original pose after two seconds while
-the pen finishes the `t` and dots the `i`. Nothing loops.
+swings its arms, kicks left then right in midair and lands softly. Its
+curls settle as the pen finishes the `t`. The last mark is the dot over
+the `i`. Nothing loops.
 
-The canvas extends above the drawing to leave room for the jump. A small
-shadow stays on the ground and fades away as the figure settles.
-The original drawing stays intact. During the jump, a CSS clip hides its
-legs and two paths traced from the same outline pivot at the hips. The clip
-and moving legs share the same timing. If the drawing changes, check their
-alignment. Browsers without the required clip support keep the figure still.
-Reduced motion or no CSS animation support shows the finished header immediately.
+The figure follows one arc above a stationary shadow. The arms and legs
+have separate paths. Keep the same sequence of path commands across poses
+so browsers can interpolate them. Browsers without CSS path animation
+rotate the limbs instead. Reduced motion or no CSS animation support
+shows the finished header immediately.
 
 ## Checking the header
 
