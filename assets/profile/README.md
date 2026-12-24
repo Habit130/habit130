@@ -1,24 +1,23 @@
 # Profile artwork
 
-The little figure is a new line drawing based on habit’s original sketch.
-It keeps the tilted head, curls and oversized nose. Both headers use the
-same paths on a transparent canvas. Dark ink is the fallback when theme
+The little figure is habit’s original drawing. Both headers use the same
+outline on a transparent canvas. Dark ink is the fallback when theme
 selection is unavailable.
 
 The lowercase `habit` signature is an original continuous pen path with
 rounded ends. The handwritten “hello” from Apple inspired the flowing motion.
 The SVGs include no Apple artwork, fonts or other external assets.
 
-The pen and figure start together at 0.12 seconds. The figure crouches,
-swings its arms, kicks left then right in midair and lands softly. Its
-curls settle as the pen finishes the `t`. The last mark is the dot over
-the `i`. Nothing loops.
+The pen and figure start together at 0.12 seconds. The figure dips, jumps
+with both feet off the ground, kicks left then right and settles back into
+the original pose. The pen finishes the `t` and dots the `i`. Nothing loops.
 
-The figure follows one arc above a stationary shadow. The arms and legs
-have separate paths. Keep the same sequence of path commands across poses
-so browsers can interpolate them. Browsers without CSS path animation
-rotate the limbs instead. Reduced motion or no CSS animation support
-shows the finished header immediately.
+Keep the original `companion` path and its viewport intact. During the
+jump, a clip hides just the legs. Copies of their original curves pivot
+in a second viewport with room for the toes. Both layers move together
+above a stationary shadow. At rest only the original drawing is visible.
+Browsers without the required clip support keep the figure still. Reduced
+motion or no CSS animation support shows the full header immediately.
 
 ## Checking the header
 
