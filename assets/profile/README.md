@@ -14,3 +14,15 @@ version is the fallback when theme-aware picture sources are unsupported.
   self-contained: no script, SMIL, fonts, or external resources. With reduced
   motion, or where CSS animation is unsupported, the finished lettering is
   shown immediately.
+
+## Checking the header
+
+1. Open [English](../../README.md) and [简体中文](../../README.zh-CN.md)
+   at desktop width and 375 px. Switch between light and dark mode.
+   The figure and the entire word should fit without horizontal scrolling.
+2. With motion enabled, reload and watch the stroke finish and the dot appear.
+   Leave the page open to check that the animation does not repeat.
+3. Enable reduced motion before reloading. The full word and dot should be
+   visible immediately in both themes.
+4. Remove the two `<source>` elements in a local preview. The remaining
+   `<img>` should display the light version and have a translated alternative.
