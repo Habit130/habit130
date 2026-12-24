@@ -15,7 +15,7 @@
 
 ## Related repositories
 
-主页按以下顺序介绍两个公开项目。关联仓库只作为内容来源。
+主页按以下顺序介绍两个探索方向。关联仓库只作为内容来源。
 修改其他仓库的 description 须经 habit 明确批准，并由 issue 指定仓库、
 字段与精确目标值。其他仓库的代码、设置及账号管理均在本仓库范围之外。
 
@@ -24,12 +24,11 @@
    [Rime/Squirrel](https://github.com/rime/squirrel) 的分支，配合
    [Habit130/librime-llm-rerank](https://github.com/Habit130/librime-llm-rerank)
    插件，实验性地用本地语言模型根据上文为简体中文候选词重排序。
-2. 计算机视觉科研实践：
-   [Habit130/cv-research-practice](https://github.com/Habit130/cv-research-practice)
-   以 ResNet-18 在 CIFAR-10 上的基线、移除跳跃连接和固定学习率三组实验为例，
-   展示论文选读、复现、实验记录与对比、报告写作。
+2. 面向编程 Agent 的仓库治理。以审查通过后又改了一行代码为例，
+   介绍如何核对授权范围、审查结果和最终合入的代码。
+   只展示 habit 确认的探索方向，不公开仓库名称、链接或内部实现。
 
-项目介绍以相应公开 README 为依据；文档描述不等于独立运行或性能验证。
+有公开链接的项目介绍以相应 README 为依据。文档描述不等于独立运行或性能验证。
 展示关联项目不意味着原创上游软件、论文或模型。
 父级 Projects 工作区基础设施不属于本仓库修改范围。
 
@@ -41,8 +40,8 @@
   以及 habit 确认公开、交给 AI agent 使用的账号
   [Habit098](https://github.com/Habit098)；
   主页用一句话说明该账号的用途，不推断或公开职业、履历、联系方式或个人生活信息。
-- Profile assets: `assets/profile/` 下的小人根据 habit 的原画重新绘制，
-  与原创一笔 `habit` 字标组成自包含 SVG 页头，支持深浅色主题，浅色图兼作回退。
-  签名起笔时，小人同步蓄力，摆臂跃起，在空中交替踢脚，落地后站回原位。
+- Profile assets: `assets/profile/` 下的页头保留 habit 原画中的小人和原创一笔
+  `habit` 字标。自包含 SVG 支持深浅色主题，浅色图兼作回退。
+  签名起笔时，小人保持叉腰姿势，整身跃起，在空中交替踢脚，落地后回到原位。
   整段动画仅播放一次，使用内嵌 CSS，不使用脚本、
   SMIL、外部字体或图片服务。减少动态效果或不支持动画时直接显示完成态。
