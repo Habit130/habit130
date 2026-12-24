@@ -1,83 +1,59 @@
-# AGENTS.md
+# habit130
 
-Local OpenCode sessions inherit `~/.config/opencode/AGENTS.md`.
-This file contains habit130-specific boundaries, workflow rules,
-review invariants, and context routing. Repository governance is
-self-contained; installed initialization skills are not runtime dependencies.
+## Product
 
-## Repository boundary
+This repository owns the bilingual GitHub profile and its artwork. Read
+[CONTEXT.md](CONTEXT.md) for approved public information and attribution.
+Keep private information and internal procedures off the profile. Never put
+credentials in repository files, issues, PRs, review feedback or handovers.
+Changes to other repositories, accounts or settings need separate
+authorization.
 
-- This Git repository owns habit130's GitHub Profile README and related
-  static assets. It is independent of the parent Projects repository.
-- Product responsibility, non-goals, and domain terms live in `CONTEXT.md`.
-- No independent website, deployment, or dynamic generation is configured.
-- Public profile content uses only personal information confirmed by habit
-  for publication. Preserve applicable licenses and attribution for reused assets.
-- Governance lives in AGENTS, CONTEXT, docs, and GitHub templates.
-  Do not put delivery protocols or internal handoffs in the profile README.
-- Credentials never enter repository files, issues, or handoffs.
+## Local verification
 
-## Session roles
+Use the trusted external `agov` from the registered checkout. Discussion and
+research are read-only. For implementation or handover, run `agov inspect --json`
+first. Check scope with `--path <file>` and resume the existing goal if present.
+If registration or authorization is unclear, pause the affected work and ask habit.
+Do not install, register or change policy on your own.
 
-- Every writing session declares one role in its initiating prompt:
-  **Orchestration**, **Execution**, or **Acceptance**.
-- **Orchestration** owns issue scope, governance artifacts, and frozen
-  contracts/handoffs; it does not implement or repair product content.
-- **Execution** owns one issue, branch/worktree, delivery surface, and active
-  writer; it implements, verifies, and repairs within the frozen contract.
-- **Acceptance**, when required, independently checks that contract and writes
-  tracker acceptance records only; it never edits or repairs the delivery.
-- habit starts Execution and Acceptance and is the sole squash-merge authority.
-  See `docs/agents/delivery.md` for the complete protocol.
+Start a new delivery on a clean `<type>/<kebab-slug>` branch from the latest
+`origin/main`. Use `agov start --intent "<request>"` for new profile work.
+Keep one writer per branch and isolate parallel work in separate checkouts.
+Integrate in the registered checkout, one branch at a time.
 
-## Git remotes and workflow
+## Profile checks
 
-- `origin` = `https://github.com/Habit130/habit130.git`,
-  the write remote and PR target; default branch is `main`.
-- Local `main` tracks `origin/main`.
-- Start independent deliveries from the latest `origin/main` using
-  `<type>/<kebab-slug>`; do not use stacked PRs.
-- Every post-bootstrap delivery has one frozen issue contract, branch, and PR.
-- Use English Conventional Commits and English PR text.
-  PRs contain Motivation, Changes, Verification, and `Closes #<issue>`.
-- Agents may branch, commit, push, and create/update PRs.
-  No agent merge, auto-merge, force-push, or remote history rewriting.
-- habit squash-merges. Orchestration records completion only after verifying
-  the delivery on `origin/main`, then cleans its local worktree/branch.
-- GitHub settings enforce PR-only main, squash-only merging, no force-push
-  or deletion of main, and automatic deletion of merged feature branches.
-  Unsupported or failed enforcement must be reported, not assumed.
+- Run `python3 -I scripts/check_profile.py` from the root and check the diff
+  with `git diff --check` and `git diff --cached --check`. The local policy
+  pins a copy of this offline check. Changes to either copy require maintainer
+  review and a comparison before updating the approved policy.
+- Compare both languages with current public project sources. Check identity,
+  links, attribution and any limitations manually.
+- Inspect both GitHub branch READMEs at desktop width and 375 px in light
+  and dark mode. Follow the [artwork checks](assets/profile/README.md).
+  For a new wordmark, show three rendered options and get habit's selection.
+  Keep previews and machine-specific records in ignored `.local/`.
 
-## Code Review Rules
+## Independent review
 
-- Report a finding only when the delivery introduces a concrete P0/P1 in a
-  supported path. State trigger, impact, primary evidence, and safe path or
-  exception. Style, optional refactors, and stronger-than-contract tests are
-  non-blocking follow-up; severity definitions live in the issue and delivery guide.
-- Flag publication of unconfirmed private personal information when it violates
-  the established privacy boundary. Safe path: publish only habit-confirmed
-  public information or omit the information.
-- Flag reuse that violates established license or attribution requirements
-  when it meets the P0/P1 threshold. Safe path: satisfy applicable terms,
-  obtain permission, or use original/appropriately licensed material.
+After committing, run `agov deliver --json` for profile work. Add `--goal <id>`
+when needed. For `review_required`, give independent read-only reviewers
+only the packet and repository access in fresh contexts. Each clear verdict
+covers the full change. Check the request digest and submit all original JSON
+responses together from outside the repository with repeated `--feedback <file>`
+arguments. Resolve blocking findings and rerun. Never self-review or rewrite feedback.
 
-## Agent skills
+Local technical acceptance requires `accepted`, `receipt.current` true and
+`receipt.head` equal to the reviewed commit. Sensitive changes such as agent
+instructions, workflows and verification scripts require a separate ordinary
+PR for habit's review. A local receipt cannot approve them.
 
-Load only the guidance triggered by the current task.
+## GitHub delivery
 
-| Task | Required context |
-| --- | --- |
-| Issue tracker operations | `docs/agents/issue-tracker.md` |
-| Triage or tracker labels | `docs/agents/triage-labels.md` |
-| Planning, dispatch, handback, Acceptance, repair, or parallel delivery | `docs/agents/delivery.md` |
-| Build, lint, test, packaging, or CI | `docs/agents/build.md` |
-| Domain terms, boundaries, or architectural decisions | `docs/agents/domain.md`, then relevant `CONTEXT.md` and `docs/adr/` entries |
-
-## Shared-state gate
-
-Parallel Execution uses a separate worktree per issue.
-Before dispatch, Orchestration allocates exclusive ownership of every applicable
-machine-level shared resource. None is currently configured.
-New generators, caches, ports, or output directories require an explicit
-allocation before parallel use. Machine-specific instances belong only in
-gitignored `.local/agent-context.md`.
+Use English Conventional Commits. When authorized, push only the work branch
+to `Habit130/habit130` and open an English PR against `main` with motivation,
+changes, verification and any closing issue link. Keep independent PRs unstacked.
+Check the exact remote head, reviews and checks. Report missing evidence.
+Only habit may squash-merge. Never enable auto-merge, force-push or rewrite
+remote history. After merge, verify the actual result on `origin/main`.

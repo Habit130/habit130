@@ -2,19 +2,16 @@
 
 ## Repository responsibility
 
-构建 habit130 的 GitHub Profile README 与相关静态素材。
-参考开源模板和设计，结合 habit 确认的公开个人内容与偏好。
-工作区创建分类为 tool；实际交付对象是 GitHub 个人主页内容。
-
-治理事实与任务边界记录在 AGENTS 和 docs；
-GitHub issue 是唯一验收合同正文。
+维护 Habit 的 GitHub 个人主页、简体中文译文与静态素材。
+公开信息须经 habit 确认，复用素材须遵守许可及署名要求。
+协作和验证说明见 [AGENTS.md](AGENTS.md)。
 
 ## Non-goals
 
 - 不部署独立网站。
 - 不默认引入动态生成、外部服务或定时更新。
 - 不公开未经 habit 确认的个人信息。
-- 不在 Profile README 展示内部交付协议或 handoff。
+- 内部协作记录和凭据不得进入个人主页。
 
 ## Related repositories
 
@@ -50,5 +47,3 @@ GitHub issue 是唯一验收合同正文。
   为自包含 SVG，使用 light/dark treatment 和 fallback；字标的一次性书写动画
   仅用内嵌 CSS 实现，不使用脚本、SMIL、外部字体或图片服务，
   并在 reduced motion 或不支持动画时直接显示完成态。
-- Governance: 仓库协作边界、任务合同、验证及交付协议，
-  与主页展示内容分离。
