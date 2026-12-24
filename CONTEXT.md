@@ -41,7 +41,8 @@
   以及 habit 确认公开、交给 AI agent 使用的账号
   [Habit098](https://github.com/Habit098)；
   主页用一句话说明该账号的用途，不推断或公开职业、履历、联系方式或个人生活信息。
-- Profile assets: `assets/profile/` 下的页头由手绘小人与原创一笔 `habit` 字标组成，
-  为自包含 SVG，使用 light/dark treatment 和 fallback；字标的一次性书写动画
-  仅用内嵌 CSS 实现，不使用脚本、SMIL、外部字体或图片服务，
-  并在 reduced motion 或不支持动画时直接显示完成态。
+- Profile assets: `assets/profile/` 下的小人根据 habit 的原画重新绘制，
+  与原创一笔 `habit` 字标组成自包含 SVG 页头，支持深浅色主题，浅色图兼作回退。
+  签名起笔时，小人同步蓄力，摆臂跃起，在空中交替踢脚，落地后站回原位。
+  整段动画仅播放一次，使用内嵌 CSS，不使用脚本、
+  SMIL、外部字体或图片服务。减少动态效果或不支持动画时直接显示完成态。
