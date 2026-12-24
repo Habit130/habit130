@@ -1,28 +1,27 @@
-# The lookout
+# Profile artwork
 
-A dog in a red scarf watches a sailboat from a wildflower-covered headland.
-The light illustration shows sunrise. The dark one adds moonlight, a shooting
-star and the beam from the lighthouse. Both versions use a 1600 × 510 viewBox
-and scale to the width of the profile. The sunrise scene doubles as the fallback.
+The little figure is habit’s original drawing. Its traced outline, size and
+position are the same in both headers. The artwork sits on a transparent
+canvas. Dark ink on light is the fallback when theme selection is unavailable.
 
-The coast and its characters are original vector artwork for this profile.
-The lowercase `habit` signature retains the original continuous pen path and
-the separate ring over the `i`. The earlier companion drawing by habit remains
-in the repository history. No third-party images, fonts or scripts are used.
+The lowercase `habit` signature is an original continuous pen path with
+rounded ends. The handwritten “hello” from Apple inspired the flowing motion.
+The SVGs include no Apple artwork, fonts or other external assets.
 
-Only the signature animates. The stroke and dot finish once, in about
-2.2 seconds. Animation is opt-in through the CSS motion preference.
-With reduced motion or without CSS animation support, the final artwork
-is the default.
+The figure stays still. The signature slows at the turns, sweeps across the
+`t` and ends with a separate dot over the `i`. The sequence runs once in
+about 2.7 seconds. Only browsers that support CSS animation and report
+`prefers-reduced-motion: no-preference` animate the path. Otherwise the
+complete signature is visible from the start.
 
 ## Checking the header
 
 1. Open [English](../../README.md) and [简体中文](../../README.zh-CN.md)
    at desktop width and 375 px. Switch between light and dark mode.
-   Check the entire shoreline, dog, signature and lighthouse for clipping.
-2. Reload with motion enabled. The signature should finish with the dot
-   and stay visible. The scenery should remain still.
+   The figure and the entire word should fit without horizontal scrolling.
+2. With motion enabled, reload and watch the stroke finish and the dot appear.
+   Leave the page open to check that the animation does not repeat.
 3. Enable reduced motion before reloading. The full word and dot should be
    visible immediately in both themes.
 4. Remove the two `<source>` elements in a local preview. The remaining
-   `<img>` should display the sunrise scene and have a translated alternative.
+   `<img>` should display the light version and have a translated alternative.

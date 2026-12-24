@@ -1,7 +1,7 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/profile/habit-header-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/profile/habit-header-light.svg">
-  <img src="assets/profile/habit-header-light.svg" alt="Habit’s signature above a bay. A dog in a red scarf watches a sailboat near the lighthouse." width="100%">
+  <img src="assets/profile/habit-header-light.svg" alt="A hand-drawn companion figure beside the word habit, written in one stroke" width="720">
 </picture>
 
 English · [简体中文](README.zh-CN.md)

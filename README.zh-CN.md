@@ -1,7 +1,7 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/profile/habit-header-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/profile/habit-header-light.svg">
-  <img src="assets/profile/habit-header-light.svg" alt="海湾上空写着 Habit 的手写签名，系红围巾的小狗望着灯塔旁的帆船。" width="100%">
+  <img src="assets/profile/habit-header-light.svg" alt="手绘小人与一笔写成的 habit 字样" width="720">
 </picture>
 
 [English](README.md) · 简体中文
