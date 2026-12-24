@@ -1,9 +1,5 @@
 .DS_Store
+/.local/
 
-# Machine-specific agent context.
-.local/*
-!.local/README.md
-
-# Frozen owner-machine session handoffs.
-docs/orchestration/handoffs/*.md
-!docs/orchestration/handoffs/README.md
+# Keep historical machine-only records private.
+/docs/orchestration/handoffs/
